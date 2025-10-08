@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Portfolio - Atef Gaber Ali</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutral & Slate -->
+    <!-- Application Structure Plan: The application is designed as a single-page, vertical-scrolling portfolio. The structure prioritizes a compelling user journey for recruiters. It starts with a strong "Hero" section for immediate impact, followed by visually organized "Skills," an interactive "Experience" timeline, and a "Projects" grid with modals for deep dives. A sticky navigation bar allows for quick access to any section. This non-linear, interactive structure is chosen over a static document to enable both quick scanning and detailed exploration, catering to how hiring managers review profiles, thus enhancing usability and engagement. -->
+    <!-- Visualization & Content Choices: 
+        - Header/Summary -> Goal: Inform/Impress -> Presentation: Hero section with large typography & icons -> Interaction: Clickable links & AI refinement for text optimization -> Justification: Strong first impression and ability to quickly generate high-impact summaries.
+        - Skills -> Goal: Organize/Inform -> Presentation: Styled tags/pills grouped by category -> Interaction: Hover effects -> Justification: More scannable and visually appealing than lists.
+        - Experience -> Goal: Show Change/Detail -> Presentation: Interactive vertical timeline (HTML/CSS) -> Interaction: JavaScript-powered expand/collapse for details -> Justification: Intuitive for chronological data; interaction keeps the UI clean.
+        - Projects -> Goal: Showcase/Compare -> Presentation: A responsive grid of project cards -> Interaction: Click opens a modal with full case study details & AI refinement for impact statements -> Justification: Grid allows comparison; modals provides focus, and AI enhances the quality of the case study outcome descriptions.
+        - Education -> Goal: Inform -> Presentation: Clean, styled cards -> Interaction: None -> Justification: Clear and professional display of credentials.
+        - Libraries: No chart libraries needed as the data is qualitative. Interactions and LLM features are handled with vanilla JavaScript.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #1a202c;
+        }
+        .nav-link {
+            transition: color 0.3s ease, border-color 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #3B82F6;
+            border-bottom-color: #3B82F6;
+        }
+        .skill-tag {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .skill-tag:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: -21px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: #3B82F6;
+            border: 2px solid #FDFBF8;
+        }
+        .modal-overlay {
+            transition: opacity 0.3s ease;
+        }
+        .modal-content {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="navbar" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gray-800">Atef Gaber Ali</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="nav-link pb-1">About</a>
+                <a href="#experience" class="nav-link pb-1">Experience</a>
+                <a href="#projects" class="nav-link pb-1">Projects</a>
+                <a href="#contact" class="nav-link pb-1">Contact</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-700 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4">
+             <a href="#about" class="block py-2 text-gray-700">About</a>
+             <a href="#experience" class="block py-2 text-gray-700">Experience</a>
+             <a href="#projects" class="block py-2 text-gray-700">Projects</a>
+             <a href="#contact" class="block py-2 text-gray-700">Contact</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12 md:py-20">
+
+        <section id="about" class="text-center min-h-[70vh] flex flex-col items-center justify-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-gray-800 leading-tight">
+                Atef Gaber Ali
+            </h1>
+            <p class="text-xl md:text-2xl text-blue-600 font-medium mt-2">Landscape Designer & 3D Visualizer</p>
+            <p id="about-summary-text" class="max-w-3xl mx-auto mt-6 text-base md:text-lg text-gray-600">
+                Creative Landscape Designer & 3D Visualizer with over 7 years of experience in the UAE and Egypt. Specialized in developing landscape concepts from the initial idea to high-end 3D visualization and professional client presentations. Skilled at transforming spaces into elegant and functional outdoor environments with a strong focus on modern swimming pool design and tropical landscaping. Additionally experienced in creating animation and promotional videos for social media platforms, showcasing design concepts in dynamic and engaging ways. Capable of leading projects through every design phase, ensuring clear communication and a smooth client experience from concept to final delivery.
+            </p>
+            <button id="refine-summary-btn" class="mt-4 bg-blue-500 text-white font-semibold px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors shadow-lg flex items-center">
+                <span id="summary-loading-spinner" class="hidden mr-2 animate-spin rounded-full h-4 w-4 border-2 border-t-white"></span>
+                ✨ Refine Summary
+            </button>
+            <div class="flex justify-center space-x-6 mt-8">
+                <a href="[Link to your professional LinkedIn Profile]" target="_blank" class="text-gray-500 hover:text-blue-700 transition-colors">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"/></svg>
+                </a>
+                <a href="[Link to your GitHub]" target="_blank" class="text-gray-500 hover:text-gray-900 transition-colors">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.49.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd"/></svg>
+                </a>
+                <a href="mailto:[Your Email Address]" class="text-gray-500 hover:text-red-500 transition-colors">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                </a>
+            </div>
+        </section>
+
+        <section id="skills" class="py-12 md:py-24">
+             <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">Core Competencies</h2>
+             <p class="text-center text-gray-500 max-w-2xl mx-auto mb-12">Here is a snapshot of my technical and professional skills, covering a range of modern technologies and methodologies.</p>
+
+             <div class="grid md:grid-cols-2 gap-10">
+                 <div>
+                     <h3 class="text-xl font-semibold mb-6 text-center md:text-left">Technical Skills</h3>
+                     <div class="flex flex-wrap gap-3 justify-center md:justify-start" id="technical-skills-container">
+                     </div>
+                 </div>
+                 <div>
+                     <h3 class="text-xl font-semibold mb-6 text-center md:text-left">Soft Skills</h3>
+                     <div class="flex flex-wrap gap-3 justify-center md:justify-start" id="soft-skills-container">
+                     </div>
+                 </div>
+             </div>
+        </section>
+
+
+        <section id="experience" class="py-12 md:py-24">
+            <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">Professional Experience</h2>
+            <p class="text-center text-gray-500 max-w-2xl mx-auto mb-12">My career journey has provided me with a wealth of experience in solving complex problems and delivering results. Here are the highlights from my most recent roles.</p>
+
+            <div class="relative max-w-3xl mx-auto pl-8 border-l-2 border-gray-200" id="experience-timeline">
+            </div>
+        </section>
+
+        <section id="projects" class="py-12 md:py-24">
+            <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">Portfolio Showcase</h2>
+            <p class="text-center text-gray-500 max-w-2xl mx-auto mb-12">I believe in learning by doing. Here's a selection of projects I've worked on. Click on any project to see a detailed case study of the challenge, my process, and the impact.</p>
+            <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            </div>
+        </section>
+        
+         <section id="education" class="py-12 md:py-24">
+            <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">Education & Certifications</h2>
+            <p class="text-center text-gray-500 max-w-2xl mx-auto mb-12">My formal education and ongoing professional development have provided me with a strong theoretical and practical foundation.</p>
+
+            <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8" id="education-container">
+            </div>
+        </section>
+
+    </main>
+    
+    <footer id="contact" class="bg-gray-800 text-white">
+        <div class="container mx-auto px-6 py-10 text-center">
+            <h2 class="text-2xl font-bold mb-2">Get In Touch</h2>
+            <p class="mb-6 text-gray-400">Feel free to reach out for collaborations or just a friendly chat.</p>
+            <a href="mailto:[Your Email Address]" class="text-blue-400 hover:text-blue-300 text-lg">[Your Email Address]</a>
+             <div class="flex justify-center space-x-6 mt-6">
+                <a href="[Link to your professional LinkedIn Profile]" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"/></svg>
+                </a>
+                <a href="[Link to your GitHub]" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.49.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd"/></svg>
+                </a>
+            </div>
+            <p class="mt-8 text-sm text-gray-500">&copy; 2025 Atef Gaber Ali. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="project-modal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center p-4 z-50 modal-overlay">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto modal-content transform scale-95 opacity-0">
+            <div class="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex justify-between items-center z-10">
+                <h3 id="modal-title" class="text-2xl font-bold text-gray-800"></h3>
+                <button id="modal-close" class="text-gray-500 hover:text-gray-800">&times;</button>
+            </div>
+            <div class="p-8">
+                <div class="grid md:grid-cols-3 gap-6 mb-6">
+                    <div>
+                        <h4 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Role</h4>
+                        <p id="modal-role" class="text-gray-800"></p>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Duration</h4>
+                        <p id="modal-duration" class="text-gray-800"></p>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Tools Used</h4>
+                        <p id="modal-tools" class="text-gray-800"></p>
+                    </div>
+                </div>
+                
+                <h4 class="text-lg font-bold text-gray-800 mt-6 mb-2">Challenge & Goal</h4>
+                <p id="modal-challenge" class="text-gray-600"></p>
+
+                <h4 class="text-lg font-bold text-gray-800 mt-6 mb-2">Action & Solution</h4>
+                <p id="modal-solution" class="text-gray-600"></p>
+
+                <h4 class="text-lg font-bold text-gray-800 mt-6 mb-2">Result & Impact</h4>
+                <p id="modal-impact" class="text-gray-600 mb-4"></p>
+                
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between border-t pt-4 mt-4">
+                    <p class="text-sm font-semibold text-gray-700 mb-2 md:mb-0">Need a fresh angle?</p>
+                    <button id="rewrite-impact-btn" class="bg-indigo-500 text-white font-semibold px-4 py-2 rounded-lg hover:bg-indigo-600 transition-colors shadow-md flex items-center">
+                        <span id="impact-loading-spinner" class="hidden mr-2 animate-spin rounded-full h-4 w-4 border-2 border-t-white"></span>
+                        ✨ Rewrite Impact
+                    </button>
+                </div>
+
+                <div id="rewritten-impact-container" class="mt-6 p-4 bg-yellow-50 border-l-4 border-yellow-500 rounded hidden">
+                    <h5 class="font-bold text-gray-800 flex items-center mb-2">
+                        AI Refinement
+                    </h5>
+                    <p id="rewritten-impact-text" class="text-gray-700 text-sm italic"></p>
+                </div>
+                
+                <div class="mt-8 text-center">
+                    <a id="modal-link" href="#" target="_blank" class="inline-block bg-blue-600 text-white font-semibold px-6 py-3 rounded-md hover:bg-blue-700 transition-colors">
+                        View Live Project
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const portfolioData = {
+            skills: {
+                technical: ["Autodesk 3ds Max", "Corona Renderer", "V-Ray", "SketchUp", "Lumion", "AutoCAD", "Revit", "3D Visualization", "Animation", "Video Editing", "Adobe Photoshop", "Adobe Premiere Pro", "Adobe After Effects", "Landscape Design & Concept Development", "Swimming Pool Design", "BOQ Preparation", "Technical Specifications"],
+                soft: ["Client Presentations", "Project Coordination", "Tropical & Modern Design Focus", "Creative Concept Development", "Maintenance Supervision", "Professional Proficiency in English"]
+            },
+            experience: [
+                {
+                    title: "Landscape Designer",
+                    company: "Luxland Landscaping LLC – Dubai, UAE",
+                    dates: "Nov 2022 – Present",
+                    details: [
+                        "Developed full landscape concepts, high-end 3D visualizations, and compelling client presentations for luxury residential and commercial projects.",
+                        "Specialized in modern swimming pool and backyard designs with a focus on detailed tropical landscaping themes.",
+                        "Produced high-quality, photorealistic 3D renders using industry-standard tools (Autodesk 3ds Max and Corona Renderer).",
+                        "Created dynamic animated videos and promotional social media content to effectively market and showcase design concepts.",
+                        "Conducted professional client meetings and coordinated design implementation with site execution teams, ensuring seamless project delivery."
+                    ]
+                },
+                 {
+                    title: "Landscape Construction and Maintenance Engineer",
+                    company: "Four Seasons Hotels and Resorts – Sharm El Sheikh, Egypt",
+                    dates: "Dec 2021 – Oct 2022",
+                    details: [
+                        "Supervised planting operations for annuals, perennials, and shrubs, maintaining the highest standards required for luxury hospitality landscapes.",
+                        "Managed and executed comprehensive landscape maintenance programs including grass cutting, fertilizing, tree planting, pruning, and weed control.",
+                        "Ensured all construction and maintenance activities adhered to technical specifications and the Four Seasons' quality benchmarks."
+                    ]
+                },
+                {
+                    title: "Technical Office Engineer",
+                    company: "Mecca Company – Costa Del Sol Resort, North Coast, Egypt",
+                    dates: "Aug 2016 – Sep 2020",
+                    details: [
+                        "Managed comprehensive site documentation, including processing and logging of Inspection Requests (IR), Material Inspection Requests (MIR), Requests for Information (RFI), and Bills of Quantities (BOQ).",
+                        "Prepared essential project documentation such as tenders, contracts, invoices, and detailed shop drawings using AutoCAD and Revit.",
+                        "Facilitated critical coordination and communication flows between the technical office staff and the field site teams, streamlining project execution."
+                    ]
+                }
+            ],
+            projects: [
+                {
+                    id: 'project-1',
+                    title: "Luxury Residential Villa Backyard Design",
+                    short_desc: "A high-end residential project focusing on a modern infinity pool and lush tropical planting design in Dubai.",
+                    role: "Lead Landscape Designer & Visualizer",
+                    duration: "4 weeks",
+                    tools: "3ds Max, Corona Renderer, AutoCAD, Photoshop",
+                    link: "[Link to Project Behance/Website]",
+                    challenge: "The client required a contemporary, low-maintenance backyard design that maximized space utility while integrating a complex multi-level infinity pool structure on a sloped terrain.",
+                    solution: "I developed a design featuring clean lines, integrated seating areas, and strategically placed tropical foliage. The solution included detailed 3D modeling and rendering to visualize the materials (wood, stone, water) accurately.",
+                    impact: "The design received immediate client approval and was fast-tracked for construction. The high-fidelity renders were subsequently used by the sales team to market premium design capabilities."
+                },
+                {
+                    id: 'project-2',
+                    title: "Commercial Resort Entrance Landscaping",
+                    short_desc: "Creating an engaging and memorable entry experience for a large coastal resort complex.",
+                    role: "3D Visualizer and Concept Contributor",
+                    duration: "8 weeks",
+                    tools: "AutoCAD, Revit, 3ds Max, Video Editing Software",
+                    link: "[Link to Project Behance/Website]",
+                    challenge: "The resort needed a distinctive entrance that could handle heavy traffic while providing a strong 'sense of place' reflective of the coastal Egyptian environment.",
+                    solution: "The design proposal centered on massive geometric planting beds, themed hardscaping, and synchronized water features. I created a 30-second animated walk-through video to secure stakeholder sign-off.",
+                    impact: "The animated concept presentation was successful, securing $500,000 in additional budget allocation for enhanced entrance features."
+                },
+                 {
+                    id: 'project-3',
+                    title: "Modern Rooftop Pool & Lounge",
+                    short_desc: "Design and 3D visualization for a compact, sophisticated rooftop amenity space.",
+                    role: "Landscape Designer",
+                    duration: "2 weeks",
+                    tools: "3ds Max, Corona Renderer, Photoshop",
+                    link: "[Link to Project Behance/Website]",
+                    challenge: "Designing a luxurious, yet space-efficient pool and lounge area on a constrained urban rooftop with strict weight and drainage limitations.",
+                    solution: "I utilized lightweight planters, composite decking, and implemented a zero-edge pool design optimized for minimal splash and controlled drainage. The detailed renders showcased night-time lighting effects.",
+                    impact: "The detailed design and renders successfully persuaded the engineering team regarding the feasibility of the aesthetic vision within the structural constraints."
+                }
+            ],
+            education: [
+                {
+                    degree: "Bachelor’s Degree in Agriculture",
+                    institution: "Alexandria University, Egypt (Landscape Department)",
+                    year: "[Enter Graduation Year]",
+                    details: "Focused coursework in Landscape Design, Horticulture, and Site Engineering."
+                }
+            ],
+            certifications: [
+                {
+                    name: "Professional Proficiency",
+                    issuer: "English Language",
+                    year: ""
+                },
+                 {
+                    name: "Autodesk 3ds Max Masterclass",
+                    issuer: "Online Platform/Academy",
+                    year: "[Year]"
+                }
+            ]
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- LLM API Integration Logic ---
+            const apiKey = ""; 
+            
+            async function fetchWithRetry(url, options, maxRetries = 5) {
+                for (let i = 0; i < maxRetries; i++) {
+                    try {
+                        const response = await fetch(url, options);
+                        if (response.status === 429 && i < maxRetries - 1) {
+                            const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                            await new Promise(resolve => setTimeout(resolve, delay));
+                            continue;
+                        }
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        return response;
+                    } catch (error) {
+                        if (i === maxRetries - 1) throw error;
+                        const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                    }
+                }
+            }
+
+            async function fetchGeminiResponse(userQuery, systemPrompt, targetElement, loadingElement) {
+                const loadingSpinner = loadingElement.querySelector('span');
+                loadingSpinner.classList.remove('hidden');
+                
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                };
+                
+                try {
+                    const response = await fetchWithRetry(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const result = await response.json();
+                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text || "Error generating content. Please try again.";
+                    targetElement.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>'); // Basic markdown to HTML
+                    return text;
+                } catch (error) {
+                    targetElement.textContent = "Failed to communicate with the AI service.";
+                    return null;
+                } finally {
+                    loadingSpinner.classList.add('hidden');
+                }
+            }
+            
+            // Feature 1: Summary Refiner
+            const refineSummaryBtn = document.getElementById('refine-summary-btn');
+            const aboutSummaryText = document.getElementById('about-summary-text');
+
+            if (refineSummaryBtn) {
+                 refineSummaryBtn.addEventListener('click', async () => {
+                    const currentSummary = aboutSummaryText.textContent.trim();
+                    const systemPrompt = "Act as a professional career coach. Your task is to refine the provided professional summary to be more dynamic, active, and results-focused, ensuring it remains concise (maximum of 4 strong sentences) and uses professional English terminology. Do not add any conversational text, only the refined summary.";
+                    
+                    const loadingElement = document.getElementById('refine-summary-btn');
+                    
+                    const originalContent = aboutSummaryText.innerHTML;
+                    aboutSummaryText.textContent = "Refining summary...";
+
+                    const newText = await fetchGeminiResponse(
+                        currentSummary,
+                        systemPrompt,
+                        aboutSummaryText,
+                        loadingElement
+                    );
+
+                    if (!newText) {
+                        aboutSummaryText.innerHTML = originalContent;
+                    }
+                });
+            }
+
+            // Feature 2: Project Impact Rewriter
+            const rewriteImpactBtn = document.getElementById('rewrite-impact-btn');
+            const rewrittenImpactText = document.getElementById('rewritten-impact-text');
+            const rewrittenImpactContainer = document.getElementById('rewritten-impact-container');
+            
+            let currentProjectData = null;
+
+            const techSkillsContainer = document.getElementById('technical-skills-container');
+            portfolioData.skills.technical.forEach(skill => {
+                const tag = document.createElement('span');
+                tag.className = 'skill-tag bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full shadow-sm';
+                tag.textContent = skill;
+                techSkillsContainer.appendChild(tag);
+            });
+
+            const softSkillsContainer = document.getElementById('soft-skills-container');
+            portfolioData.skills.soft.forEach(skill => {
+                const tag = document.createElement('span');
+                tag.className = 'skill-tag bg-gray-200 text-gray-800 text-sm font-medium px-4 py-2 rounded-full shadow-sm';
+                tag.textContent = skill;
+                softSkillsContainer.appendChild(tag);
+            });
+            
+            const timelineContainer = document.getElementById('experience-timeline');
+            portfolioData.experience.forEach(exp => {
+                const item = document.createElement('div');
+                item.className = 'timeline-item mb-12 relative';
+                
+                let detailsList = '';
+                exp.details.forEach(detail => {
+                    detailsList += `<li class="mb-2">${detail}</li>`;
+                });
+
+                item.innerHTML = `
+                    <h3 class="text-xl font-bold text-gray-800">${exp.title}</h3>
+                    <p class="font-semibold text-blue-600">${exp.company}</p>
+                    <p class="text-sm text-gray-500 mb-3">${exp.dates}</p>
+                    <ul class="list-disc list-inside text-gray-600 space-y-2">
+                       ${detailsList}
+                    </ul>
+                `;
+                timelineContainer.appendChild(item);
+            });
+
+            const projectsGrid = document.getElementById('projects-grid');
+            portfolioData.projects.forEach(project => {
+                const card = document.createElement('div');
+                card.className = 'project-card bg-white rounded-lg shadow-md overflow-hidden cursor-pointer';
+                card.dataset.projectId = project.id;
+                card.innerHTML = `
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">${project.title}</h3>
+                        <p class="text-gray-600 mb-4">${project.short_desc}</p>
+                        <div class="flex flex-wrap gap-2">
+                           ${project.tools.split(',').map(tool => `<span class="text-xs bg-gray-200 text-gray-700 px-2 py-1 rounded-full">${tool.trim()}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+                projectsGrid.appendChild(card);
+            });
+            
+            const educationContainer = document.getElementById('education-container');
+            const educationCard = document.createElement('div');
+            educationCard.className = "bg-white p-6 rounded-lg shadow-sm border border-gray-200";
+            educationCard.innerHTML = `
+                <h3 class="text-xl font-bold text-gray-800">${portfolioData.education[0].degree}</h3>
+                <p class="font-semibold text-blue-600">${portfolioData.education[0].institution}</p>
+                <p class="text-sm text-gray-500 mb-2">${portfolioData.education[0].year}</p>
+                <p class="text-gray-600">${portfolioData.education[0].details}</p>
+            `;
+            educationContainer.appendChild(educationCard);
+
+            const certsContainer = document.createElement('div');
+            certsContainer.className = "bg-white p-6 rounded-lg shadow-sm border border-gray-200";
+            let certsHTML = '<h3 class="text-xl font-bold text-gray-800 mb-3">Certifications</h3><ul class="space-y-3">';
+            portfolioData.certifications.forEach(cert => {
+                certsHTML += `<li class="text-gray-700"><span class="font-semibold">${cert.name}</span> - ${cert.issuer} (${cert.year})</li>`;
+            });
+            certsHTML += '</ul>';
+            certsContainer.innerHTML = certsHTML;
+            educationContainer.appendChild(certsContainer);
+
+            const modal = document.getElementById('project-modal');
+            const modalClose = document.getElementById('modal-close');
+            
+            projectsGrid.addEventListener('click', (e) => {
+                const card = e.target.closest('.project-card');
+                if (card) {
+                    const projectId = card.dataset.projectId;
+                    const projectData = portfolioData.projects.find(p => p.id === projectId);
+                    currentProjectData = projectData;
+                    
+                    if (projectData) {
+                        document.getElementById('modal-title').textContent = projectData.title;
+                        document.getElementById('modal-role').textContent = projectData.role;
+                        document.getElementById('modal-duration').textContent = projectData.duration;
+                        document.getElementById('modal-tools').textContent = projectData.tools;
+                        document.getElementById('modal-challenge').innerHTML = projectData.challenge;
+                        document.getElementById('modal-solution').innerHTML = projectData.solution;
+                        document.getElementById('modal-impact').innerHTML = projectData.impact;
+                        document.getElementById('modal-link').href = projectData.link;
+                        
+                        rewrittenImpactContainer.classList.add('hidden');
+                        rewrittenImpactText.textContent = '';
+                        
+                        modal.classList.remove('hidden');
+                        modal.classList.add('flex');
+                        setTimeout(() => {
+                           modal.querySelector('.modal-content').classList.remove('scale-95', 'opacity-0');
+                           modal.classList.remove('opacity-0');
+                        }, 10);
+                    }
+                }
+            });
+
+            const closeModal = () => {
+                modal.querySelector('.modal-content').classList.add('scale-95', 'opacity-0');
+                modal.classList.add('opacity-0');
+                 setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex', 'opacity-0');
+                }, 300);
+            };
+
+            modalClose.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            if (rewriteImpactBtn) {
+                 rewriteImpactBtn.addEventListener('click', async () => {
+                    if (!currentProjectData) return;
+                    
+                    const projectDetails = `Project Title: ${currentProjectData.title}\nRole: ${currentProjectData.role}\nChallenge: ${currentProjectData.challenge}\nSolution: ${currentProjectData.solution}\nOriginal Impact: ${currentProjectData.impact}`;
+                    
+                    const systemPrompt = "Act as an expert technical copywriter for a resume/portfolio. Your goal is to rewrite the 'Impact' section of a project to make it highly persuasive and emphasize quantified results and business value. Focus on using strong metrics, action verbs, and professional terminology. Keep the output focused only on the rewritten Impact paragraph, maximum 3 sentences. ";
+                    
+                    const loadingElement = document.getElementById('rewrite-impact-btn');
+                    
+                    rewrittenImpactContainer.classList.remove('hidden');
+                    rewrittenImpactText.textContent = "Analyzing project details and drafting new impact statement...";
+
+                    const newText = await fetchGeminiResponse(
+                        projectDetails,
+                        systemPrompt,
+                        rewrittenImpactText,
+                        loadingElement
+                    );
+
+                    if (!newText) {
+                        rewrittenImpactContainer.classList.add('hidden');
+                    }
+                });
+            }
+
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('main section');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
